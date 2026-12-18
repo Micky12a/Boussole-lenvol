@@ -1,0 +1,22 @@
+{
+  "id": "/admin",
+  "name": "Boussole · L'envol",
+  "short_name": "Boussole",
+  "description": "Suivi du coaching : dossiers, séances, agenda.",
+  "lang": "fr",
+  "start_url": "/admin",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff7df",
+  "theme_color": "#E2000F",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Agenda", "url": "/admin/agenda" },
+    { "name": "Dossiers", "url": "/admin/dossiers" },
+    { "name": "Mes notes", "url": "/admin/notes" }
+  ]
+}
