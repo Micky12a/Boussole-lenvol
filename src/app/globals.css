@@ -127,7 +127,7 @@ table.t{width:100%;border-collapse:collapse;font-size:.9rem}.t th,.t td{text-ali
 .drop{position:absolute;right:0;top:52px;width:min(380px,92vw);max-height:70vh;overflow:auto;padding:12px;animation:drop .3s cubic-bezier(.2,.7,.2,1) backwards;z-index:45}
 .nitem{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:12px;cursor:pointer;font:inherit;color:var(--ink)}
 .nitem:hover{background:var(--paper)}.nitem.unread{border-left:4px solid var(--r)}
-.toast{position:fixed;right:18px;bottom:76px;z-index:60;max-width:320px;animation:rise .4s ease backwards}
+.toast{position:fixed;right:18px;top:78px;z-index:60;max-width:320px;animation:rise .4s ease backwards}
 .palette-bg{position:fixed;inset:0;background:rgba(26,18,20,.4);backdrop-filter:blur(6px);display:grid;place-items:start center;padding-top:14vh;z-index:50}
 .palette{width:min(560px,92vw);padding:12px;animation:rise .35s cubic-bezier(.2,.7,.2,1) backwards}
 .palette li{list-style:none;display:flex;justify-content:space-between;padding:10px 14px;border-radius:12px;cursor:pointer}
@@ -138,5 +138,5 @@ table.t{width:100%;border-collapse:collapse;font-size:.9rem}.t th,.t td{text-ali
 .fb{position:fixed;right:18px;bottom:18px;z-index:40}.fbp{position:absolute;right:0;bottom:52px;width:min(340px,86vw)}
 .notes{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}
 .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--r),var(--j));transition:width .8s cubic-bezier(.2,.7,.2,1)}
-@media (max-width:900px){.tn-in{flex-wrap:wrap}.navwrap{order:3;flex-basis:100%}.tn-r{margin-left:auto}.kbtn small{display:none}.strip{grid-template-columns:repeat(2,1fr)}.strip>div:nth-child(3){border-left:0}
+@media (max-width:900px){.drop{position:fixed;left:10px;right:10px;top:66px;width:auto;max-height:calc(100vh - 90px)}.toast{left:10px;right:10px;max-width:none}.tn-in{flex-wrap:wrap}.navwrap{order:3;flex-basis:100%}.tn-r{margin-left:auto}.kbtn small{display:none}.strip{grid-template-columns:repeat(2,1fr)}.strip>div:nth-child(3){border-left:0}
   .two,.runner,.notes,.kanban{grid-template-columns:1fr}.hero{padding:24px}}

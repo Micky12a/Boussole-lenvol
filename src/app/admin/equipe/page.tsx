@@ -3,7 +3,7 @@ import { requireResponsable } from "@/lib/auth";
 import { inviteCoach, toggleProfile } from "../actions";
 import { weekStart } from "@/lib/format";
 
-const ERR: Record<string, string> = { champs: "Nom et e-mail requis.", invitation: "Invitation impossible : cet e-mail existe peut-être déjà." };
+const ERR: Record<string, string> = { champs: "Nom et e-mail requis.", invitation: "Invitation impossible : vérifiez l'adresse e-mail.", mail: "Le compte est créé, mais l'e-mail n'a pas pu partir (clé Resend ou domaine non vérifié). Corrigez, puis renvoyez l'invitation avec la même adresse." };
 
 export default async function Equipe({ searchParams }: { searchParams: Promise<{ e?: string; ok?: string }> }) {
   const { sb, profile } = await requireResponsable();

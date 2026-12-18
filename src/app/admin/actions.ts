@@ -10,6 +10,7 @@ import { syncAppointment } from "@/lib/google";
 import { SETTING_DEFAULTS } from "@/lib/settings";
 import { PARCOURS } from "@/lib/config";
 import { toUtc } from "@/lib/format";
+import { sendMail, siteUrl, mailLayout } from "@/lib/mail";
 
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 
@@ -220,9 +221,19 @@ export async function inviteCoach(fd: FormData) {
   const email = str(fd, "email").toLowerCase(); const name = str(fd, "full_name"); const role = str(fd, "role") === "responsable" ? "responsable" : "coach";
   if (!email || !name) redirect("/admin/equipe?e=champs");
   const db = admin();
-  const { data, error } = await db.auth.admin.inviteUserByEmail(email, { data: { full_name: name } });
-  if (error || !data.user) redirect("/admin/equipe?e=invitation");
-  await db.from("profiles").upsert({ id: data.user.id, full_name: name, email, role, active: true });
+  // Lien d'invitation généré par Supabase, mais l'e-mail part par Resend
+  let link = await db.auth.admin.generateLink({ type: "invite", email, options: { data: { full_name: name } } });
+  let kind = "invite";
+  if (link.error) { // compte déjà créé (invitation renvoyée) : lien de choix de mot de passe
+    link = await db.auth.admin.generateLink({ type: "recovery", email }) as any; kind = "recovery";
+  }
+  const user = link.data?.user; const hashed = link.data?.properties?.hashed_token;
+  if (link.error || !user || !hashed) redirect("/admin/equipe?e=invitation");
+  await db.from("profiles").upsert({ id: user.id, full_name: name, email, role, active: true });
+  const href = `${await siteUrl()}/auth/confirm?token_hash=${hashed}&type=${kind}`;
+  const sent = await sendMail(email, "Votre accès à Boussole",
+    mailLayout(`Bienvenue ${name}`, "<p>Vous avez été invité(e) à rejoindre Boussole, l'outil de suivi des coachs de l'envol. Choisissez votre mot de passe pour entrer.</p>", { href, label: "Choisir mon mot de passe" }));
+  if (!sent) redirect("/admin/equipe?e=mail");
   await log(profile.full_name, "invitation_envoyee", email, { role });
   revalidatePath("/admin/equipe");
   redirect("/admin/equipe?ok=1");

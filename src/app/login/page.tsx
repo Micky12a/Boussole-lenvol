@@ -18,7 +18,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
       <form action={login} className="card rise stack">
         <div className="logo" style={{ width: 140, margin: "0 auto" }}><Image src="/logo.png" alt="Boussole · L'envol" width={560} height={560} /></div>
         <h2 style={{ textAlign: "center" }}>Espace des coachs</h2>
-        {e && <p className="err" role="alert">{e === "acces" ? "Ce compte n'a pas accès à Boussole." : "E-mail ou mot de passe incorrect."}</p>}
+        {e && <p className="err" role="alert">{e === "acces" ? "Ce compte n'a pas accès à Boussole." : e === "lien" ? "Ce lien est expiré ou déjà utilisé. Cliquez sur « Mot de passe oublié ? » pour en recevoir un nouveau." : "E-mail ou mot de passe incorrect."}</p>}
         <label className="field">E-mail<input name="email" type="email" required autoComplete="username" /></label>
         <label className="field">Mot de passe<input name="password" type="password" required autoComplete="current-password" /></label>
         <button className="btn btn-red" style={{ justifyContent: "center" }}>Se connecter</button>

@@ -10,6 +10,7 @@ export async function GET(req: NextRequest) {
     const sb = await supabaseServer();
     const { error } = await sb.auth.verifyOtp({ type, token_hash });
     if (!error) return NextResponse.redirect(new URL("/bienvenue", req.url));
+    console.error("auth/confirm :", error.message);
   }
   return NextResponse.redirect(new URL("/login?e=lien", req.url));
 }
